@@ -18,6 +18,7 @@ Strona WWW to nie jedno żądanie, tylko HTML wraz z całym zestawem zasobów: C
 To rodzi pytanie: czy dodawać do testu żądania o zasoby statyczne? Odpowiedź zależy od tego, co chcemy zmierzyć.
 
 ![Przeglądarka pobiera statykę równolegle; k6 ma dwie opcje: brak pobierania albo pobieranie sekwencyjne](img/01-przegladarka-vs-k6.svg)
+
 Rys. 1.1. Jedno wejście na stronę: przeglądarka a narzędzie do testów wydajnościowych (k6).
 
 Przeglądarka wysyła przy jednym wejściu 1 żądanie o HTML (dynamiczne) i N żądań o statykę, równolegle, dopiero po otrzymaniu HTML. W k6 mamy do wyboru:
@@ -38,11 +39,13 @@ To, kto obsługuje statykę, zmienia obraz testu. Dlatego rozważamy dwa układy
 
 
 ![Wszystkie żądania idą do jednego serwera web, który serwuje HTML/API oraz statykę](img/02a-jeden-serwer-web.svg)
+
 Rys. 1.2a. Jeden serwer web obsługuje wszystko
 
 Wszystkie żądania trafiają do jednego serwera, który serwuje zarówno treści dynamiczne (PHP + MySQL), jak i statyczne. Statyka i aplikacja **konkurują o te same zasoby**: CPU, RAM i łącze. Pobieranie statyki w teście dokłada obciążenie temu samemu hostowi, który obsługuje aplikację, więc wpływa na wyniki.
 
 ![HTML/API idą do serwera web, statyka do CDN lub dedykowanego serwera](img/02b-serwer-web-i-cdn.svg)
+
 Rys. 1.2b. Serwer web i osobny CDN (lub serwer statyczny)
 
 Żądania HTML i API trafiają do serwera web, a statyczne do osobnego CDN lub dedykowanego serwera. Statyka nie zabiera zasobów serwerowi aplikacji, a jej pojemność i opóźnienie można mierzyć osobno.
@@ -50,6 +53,7 @@ Rys. 1.2b. Serwer web i osobny CDN (lub serwer statyczny)
 W k6 oznacza to zwykle inny host lub domenę dla zasobów statycznych. Warto dodać tagi (np. `type: static`), żeby w wynikach rozdzielić metryki statyki i dynamiki.
 
 ![Drzewo decyzyjne: backend bez statyki, czas ładowania w przeglądarce, infrastruktura ze statyką](img/03-drzewo-decyzyjne.svg)
+
 Rys. 1.3. Drzewo decyzyjne: co chcesz zmierzyć?
 
 | Cel testu | Podejście | Uwagi |
@@ -72,6 +76,7 @@ Rys. 1.3. Drzewo decyzyjne: co chcesz zmierzyć?
 ### Dlaczego sam protokół nie wystarcza
 
 ![Oś czasu: k6 widzi sieć i serwer, przeglądarka także parsowanie, JS i render](img/04-co-widzi-k6-a-co-przegladarka.svg)
+
 Rys. 2.1. Co widzi k6 na poziomie protokołu, a co przeglądarka
 
 Czas „w przeglądarce” składa się z kilku etapów. k6 na poziomie protokołu widzi tylko pierwszy z nich (sieć i serwer). Etapy parsowania, wykonania JS i renderowania, a z nimi metryki doświadczenia użytkownika (**FCP**, **LCP**, **INP**), widzi wyłącznie prawdziwa przeglądarka. Backend może odpowiadać szybko, a użytkownik i tak widzi wolną stronę, np. przez ciężki JavaScript.
@@ -79,6 +84,7 @@ Czas „w przeglądarce” składa się z kilku etapów. k6 na poziomie protoko�
 ### Dlaczego nie można całego obciążenia wygenerować przeglądarką
 
 ![Ta sama maszyna: setki użytkowników protokołowych albo kilku przeglądarkowych](img/05-koszt-przegladarki.svg)
+
 Rys. 2.2. Koszt (wykorzystanie zasobów) testu
 
 Każdy użytkownik wirtualny w `k6/browser` uruchamia osobną instancję Chromium. Kosztuje to wielokrotnie więcej CPU i RAM niż użytkownik protokołowy, więc na tej samej maszynie zmieszczą się setki użytkowników protokołowych albo tylko kilku przeglądarkowych. Przeglądarka nie nadaje się więc do generowania dużego obciążenia. Nadaje się do **pomiaru**.
@@ -91,11 +97,13 @@ Jeden test k6 uruchamia równolegle dwa scenariusze:
 - **scenariusz przeglądarkowy**: 2–5 VU w `k6/browser`, mierzy doświadczenie użytkownika (LCP, FCP, INP, zrzuty ekranu) w czasie, gdy system jest obciążony.
 
 ![Dwa scenariusze k6 uderzają w ten sam system](img/06-hybryda-bez-cdn.svg)
+
 Rys. 2.3a. Hybryda: jeden system
 
 Scenariusz protokołowy wysyła HTML, API i (opcjonalnie) statykę. Scenariusz przeglądarkowy mierzy pełne ładowanie strony pod tym obciążeniem.
 
 ![Dwa scenariusze k6, serwer web i osobny CDN](img/07-hybryda-z-cdn.svg)
+
 Rys. 2.3b. Hybryda: serwer web i CDN
 
 W układzie z osobnym CDN scenariusz protokołowy obciąża serwer web (HTML i API). Scenariusz przeglądarkowy korzysta z serwera web i z CDN, bo prawdziwa przeglądarka pobiera także statykę.
@@ -105,6 +113,7 @@ Założenie: infrastruktura CDN jest zoptymalizowana pod duże obciążenie i ob
 ### Co to daje w praktyce
 
 ![Wykres: API p95 i LCP w funkcji liczby VU, z progiem LCP 2500 ms](img/08-api-vs-lcp-pod-obciazeniem.svg)
+
 Rys. 2.4. Czas odpowiedzi API a LCP pod rosnącym obciążeniem (dane symulowane)
 
 Wykres jest **symulowany** i ilustruje zależność, a nie wynik pomiaru. Przy rosnącym obciążeniu LCP może przekroczyć próg 2500 ms (granica „dobrego” LCP według Web Vitals), podczas gdy czas odpowiedzi API jest jeszcze niski. Test samym protokołem pokazałby wtedy zdrową aplikację, a test hybrydowy ujawni problem odczuwany przez użytkownika.
