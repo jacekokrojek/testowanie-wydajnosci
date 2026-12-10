@@ -1,7 +1,9 @@
 # Jak analizować wyniki testów wydajnościowych
+
 Zatem, przeprowadziłeś testy wydajności i co teraz? Siedzisz przed nic Ci nie mówiącymi tabelkami i wykresami, które przypominają Ci trasy z weekendowego wypadu w góry. Zastanawiasz się co z nich wynika. Nie martw się, pokażę Ci co zrobić żeby dane te zaczęły mówić Twoim językiem. Zaczniemy od przypomnienia podstawowych miar statystycznych. Poznamy typowe zachowanie systemu w odpowiedzi na obciżenie, a na koniec poznasz proces "skrót", który sprawdzi się w każdej naliziw danych 
 
 ## Powtórka ze statystyki
+
 W statystyce, i w życiu codziennym, często wykorzystywaną miarą do oceny cech w polulacji jest [średnia arytmetyczna](https://pl.wikipedia.org/wiki/%C5%9Arednia_arytmetyczna). Znasz ją pewnie ze szkoły. Czasem dostawałeś piątki, czasem czwórki, może czasem było gorzej ale podkoniec roku nauczyciel sumował Twoje oceny, dzielił sumę na liczbę ocen i miał jedną wartością opisującą Twoje osiągnięcia. Przyzwyczajenia zostały i spotkasz się z tą miarą w czasie testów wydajnościowych. Wykorzystujemy ją do opisu interesujących cech systemu: czasu odpowiedzi, przepustowości oraz obciążenia poszczególnych zasobów.
 
 Pewnie często nie zgadzałeś się z oceną bazującą na średniej i było w tym sporo racji. Średnia sprawdza się bardzo dobrze do opisu cech o rozkładzie normalnym, czyli takich, które proporcjonalnie oscylują wokół jej wartości średniej. Zatem jeśli miałeś trójkę, czwórkę i piątkę to średnia ocena 4 wydaje się być sprawiednika. Średnia jest jednak wrażliwa na wartości skrajne. Jeśli miałeś jedną jedynkę i dwie czwórki dają średnią o wartości 3. Czy to sprawiedliwa ocena jeśli miałeś w większości czwórki? Podobnie będzie jeśli wśród naszych czasów pojawi się kilka nieproporcjonalnie dłużuch wartości. Średnia będzie wysoka mimo, że większość zapytań będzie realizowana szybko. 
@@ -39,6 +41,7 @@ Jeśli system zachowuje się podobnie do przedstawionej charakterystyki, analizu
 Musimy pamiętać, że w praktyce wykresy nie są tak płaskie jak nasz przykład referencyjny. Mogą zdarzać się odchylenia od przedstawionych wartości ale ciągle widać na nich okres zrostu, stabilizacji i spadku przepustowości  systemu.
 
 ## Analiza wyników krok po kroku
+
 Narzędzia do przeprowadzania testów podają nam zwykle statystyki oraz wykresy dla wszystkich zapytań łącznie oraz dla każdego z zapytań oddzielnie. Dane zagregowane ze wszystkich zapytań służą do ogólnej oceny możliwości systemu. Bardzo często takie statystyki wykorzystujemy w trakcie wykonywania testów aby szybko zauważyć niepokojące zachowanie i przerwać test. Te statystyki są szczególnie przydatne gdy test generuje tak wiele zapytań, że trudno przedstawić je w czytelny sposób. 
 
 Znacznie dokładnieszych informacji o działaniu systemu dostarczają statystyki dla poszczególnych zapytań. Analizujemy je zwykle już po wykonaniu testów, gdy mamy więcej czasu.

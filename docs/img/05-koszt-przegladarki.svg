@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="350" viewBox="0 0 680 350" role="img"><title>Koszt przeglądarki: ta sama maszyna, inna liczba użytkowników</title><desc>Schemat poglądowy: ten sam generator obciążenia mieści setki użytkowników protokołowych albo tylko kilku użytkowników przeglądarkowych, bo każdy uruchamia osobny Chromium.</desc>
+<style>
+text{stroke:none;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#5f5e5a}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#fff;stroke:#b4b2a9}
+.arr{fill:none;stroke:#5f5e5a;stroke-width:1.5}
+.c-teal{fill:#E1F5EE;stroke:#0F6E56}.c-teal .th{fill:#085041}.c-teal .ts{fill:#0F6E56}
+.c-purple{fill:#EEEDFE;stroke:#534AB7}.c-purple .th{fill:#3C3489}.c-purple .ts{fill:#534AB7}
+.c-coral{fill:#FAECE7;stroke:#993C1D}.c-coral .th{fill:#712B13}.c-coral .ts{fill:#993C1D}
+.c-gray{fill:#F1EFE8;stroke:#5F5E5A}.c-gray .th{fill:#444441}.c-gray .ts{fill:#5F5E5A}
+</style>
+<rect width="680" height="350" fill="#ffffff"/>
+<rect class="box" x="40" y="36" width="290" height="220" rx="12" stroke-width="0.5"/>
+<text class="th" x="185" y="58" text-anchor="middle" dominant-baseline="central">k6 protokołowy</text>
+<text class="ts" x="185" y="78" text-anchor="middle" dominant-baseline="central">setki użytkowników</text>
+<g class="c-teal">
+<rect x="69" y="100" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="97" y="100" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="125" y="100" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="153" y="100" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="181" y="100" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="209" y="100" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="237" y="100" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="265" y="100" width="20" height="20" rx="3" stroke-width="0.5"/>
+<rect x="69" y="128" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="97" y="128" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="125" y="128" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="153" y="128" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="181" y="128" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="209" y="128" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="237" y="128" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="265" y="128" width="20" height="20" rx="3" stroke-width="0.5"/>
+<rect x="69" y="156" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="97" y="156" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="125" y="156" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="153" y="156" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="181" y="156" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="209" y="156" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="237" y="156" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="265" y="156" width="20" height="20" rx="3" stroke-width="0.5"/>
+<rect x="69" y="184" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="97" y="184" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="125" y="184" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="153" y="184" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="181" y="184" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="209" y="184" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="237" y="184" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="265" y="184" width="20" height="20" rx="3" stroke-width="0.5"/>
+<rect x="69" y="212" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="97" y="212" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="125" y="212" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="153" y="212" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="181" y="212" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="209" y="212" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="237" y="212" width="20" height="20" rx="3" stroke-width="0.5"/><rect x="265" y="212" width="20" height="20" rx="3" stroke-width="0.5"/>
+</g>
+<rect class="box" x="350" y="36" width="290" height="220" rx="12" stroke-width="0.5"/>
+<text class="th" x="495" y="58" text-anchor="middle" dominant-baseline="central">k6/browser</text>
+<text class="ts" x="495" y="78" text-anchor="middle" dominant-baseline="central">kilku użytkowników</text>
+<g class="c-purple">
+<rect x="375" y="100" width="70" height="132" rx="8" stroke-width="0.5"/>
+<text class="th" x="410" y="160" text-anchor="middle" dominant-baseline="central">Chromium</text>
+<text class="ts" x="410" y="180" text-anchor="middle" dominant-baseline="central">1 VU</text>
+</g>
+<g class="c-purple">
+<rect x="460" y="100" width="70" height="132" rx="8" stroke-width="0.5"/>
+<text class="th" x="495" y="160" text-anchor="middle" dominant-baseline="central">Chromium</text>
+<text class="ts" x="495" y="180" text-anchor="middle" dominant-baseline="central">1 VU</text>
+</g>
+<g class="c-purple">
+<rect x="545" y="100" width="70" height="132" rx="8" stroke-width="0.5"/>
+<text class="th" x="580" y="160" text-anchor="middle" dominant-baseline="central">Chromium</text>
+<text class="ts" x="580" y="180" text-anchor="middle" dominant-baseline="central">1 VU</text>
+</g>
+<rect class="box" x="40" y="278" width="600" height="44" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="300" text-anchor="middle" dominant-baseline="central">Ta sama maszyna: użytkownik przeglądarkowy kosztuje wielokrotnie więcej</text>
+<text class="ts" x="340" y="340" text-anchor="middle" dominant-baseline="central">Schemat poglądowy, liczby użytkowników nie są pomiarem</text>
+</svg>

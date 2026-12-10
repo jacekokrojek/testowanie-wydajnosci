@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="250" viewBox="0 0 680 250" role="img"><title>Co widzi k6 na poziomie protokołu, a co przeglądarka</title><desc>Oś czasu jednego wejścia na stronę. k6 z http.get widzi tylko sieć i serwer, a przeglądarka dodatkowo parsowanie, wykonanie JS i renderowanie, czyli FCP, LCP i INP.</desc>
+<style>
+text{stroke:none;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#5f5e5a}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+.box{fill:#fff;stroke:#b4b2a9}
+.arr{fill:none;stroke:#5f5e5a;stroke-width:1.5}
+.c-teal{fill:#E1F5EE;stroke:#0F6E56}.c-teal .th{fill:#085041}.c-teal .ts{fill:#0F6E56}
+.c-purple{fill:#EEEDFE;stroke:#534AB7}.c-purple .th{fill:#3C3489}.c-purple .ts{fill:#534AB7}
+.c-coral{fill:#FAECE7;stroke:#993C1D}.c-coral .th{fill:#712B13}.c-coral .ts{fill:#993C1D}
+.c-gray{fill:#F1EFE8;stroke:#5F5E5A}.c-gray .th{fill:#444441}.c-gray .ts{fill:#5F5E5A}
+</style>
+<rect width="680" height="250" fill="#ffffff"/>
+<text class="th" x="40" y="24">k6: http.get</text>
+<rect class="c-teal" x="40" y="36" width="220" height="28" rx="4" stroke-width="0.5"/>
+<text class="th" x="150" y="50" text-anchor="middle" dominant-baseline="central" style="fill:#085041">sieć i serwer</text>
+<rect x="262" y="36" width="318" height="28" rx="4" fill="none" stroke="#b4b2a9" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text class="ts" x="421" y="50" text-anchor="middle" dominant-baseline="central">poza zasięgiem k6</text>
+<text class="th" x="40" y="96">k6/browser: prawdziwa przeglądarka</text>
+<rect class="c-teal" x="40" y="108" width="220" height="28" rx="4" stroke-width="0.5"/>
+<text class="th" x="150" y="122" text-anchor="middle" dominant-baseline="central" style="fill:#085041">sieć i serwer</text>
+<rect class="c-purple" x="262" y="108" width="198" height="28" rx="4" stroke-width="0.5"/>
+<text class="th" x="361" y="122" text-anchor="middle" dominant-baseline="central" style="fill:#3C3489">parsowanie i JS</text>
+<rect class="c-purple" x="462" y="108" width="118" height="28" rx="4" stroke-width="0.5"/>
+<text class="th" x="521" y="122" text-anchor="middle" dominant-baseline="central" style="fill:#3C3489">render</text>
+<line x1="300" y1="138" x2="300" y2="152" stroke="#5f5e5a" stroke-width="0.5"/>
+<text class="th" x="300" y="164" text-anchor="middle" dominant-baseline="central">FCP</text>
+<text class="ts" x="300" y="182" text-anchor="middle" dominant-baseline="central">pierwsza treść</text>
+<line x1="520" y1="138" x2="520" y2="152" stroke="#5f5e5a" stroke-width="0.5"/>
+<text class="th" x="520" y="164" text-anchor="middle" dominant-baseline="central">LCP</text>
+<text class="ts" x="520" y="182" text-anchor="middle" dominant-baseline="central">główny element</text>
+<line x1="620" y1="138" x2="620" y2="152" stroke="#5f5e5a" stroke-width="0.5"/>
+<text class="th" x="620" y="164" text-anchor="middle" dominant-baseline="central">INP</text>
+<text class="ts" x="640" y="182" text-anchor="end" dominant-baseline="central">reakcja UI</text>
+<rect class="c-teal" x="40" y="214" width="12" height="12" rx="2" stroke-width="0.5"/>
+<text class="ts" x="60" y="220" dominant-baseline="central">widzi k6 protokołowy</text>
+<rect class="c-purple" x="240" y="214" width="12" height="12" rx="2" stroke-width="0.5"/>
+<text class="ts" x="260" y="220" dominant-baseline="central">widzi tylko przeglądarka</text>
+</svg>

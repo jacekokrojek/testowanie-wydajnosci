@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="410" viewBox="0 0 680 410" role="img"><title>Czas odpowiedzi API a LCP pod rosnącym obciążeniem (dane symulowane)</title><desc>Wykres symulowany: wraz ze wzrostem liczby użytkowników LCP przekracza próg 2500 ms około 285 użytkowników, gdy czas odpowiedzi API p95 wynosi jeszcze około 270 ms.</desc>
+<style>
+text{stroke:none;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.t{font-size:14px;fill:#1a1a1a}
+.ts{font-size:12px;fill:#5f5e5a}
+.th{font-size:14px;font-weight:500;fill:#1a1a1a}
+</style>
+<defs>
+<marker id="dt" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="6" markerHeight="6"><circle cx="3" cy="3" r="3" fill="#1D9E75"/></marker>
+<marker id="dp" markerUnits="userSpaceOnUse" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="6" markerHeight="6"><circle cx="3" cy="3" r="3" fill="#7F77DD"/></marker>
+</defs>
+<rect width="680" height="410" fill="#ffffff"/>
+<g stroke="#e3e3e0" stroke-width="1">
+<line x1="90" y1="300" x2="640" y2="300"/><line x1="90" y1="248" x2="640" y2="248"/><line x1="90" y1="196" x2="640" y2="196"/><line x1="90" y1="144" x2="640" y2="144"/><line x1="90" y1="92" x2="640" y2="92"/><line x1="90" y1="40" x2="640" y2="40"/>
+</g>
+<line x1="90" y1="300" x2="640" y2="300" stroke="#b4b2a9" stroke-width="1"/>
+<g class="ts" text-anchor="end">
+<text class="ts" x="82" y="304" text-anchor="end">0</text><text class="ts" x="82" y="252" text-anchor="end">1000</text><text class="ts" x="82" y="200" text-anchor="end">2000</text><text class="ts" x="82" y="148" text-anchor="end">3000</text><text class="ts" x="82" y="96" text-anchor="end">4000</text><text class="ts" x="82" y="44" text-anchor="end">5000</text>
+</g>
+<text class="ts" x="90" y="24" text-anchor="middle">ms</text>
+<text class="ts" x="90" y="318" text-anchor="middle">0</text><text class="ts" x="200" y="318" text-anchor="middle">100</text><text class="ts" x="310" y="318" text-anchor="middle">200</text><text class="ts" x="420" y="318" text-anchor="middle">300</text><text class="ts" x="530" y="318" text-anchor="middle">400</text><text class="ts" x="640" y="318" text-anchor="middle">500</text>
+<text class="ts" x="365" y="342" text-anchor="middle">Obciążenie (liczba VU w scenariuszu protokołowym)</text>
+<line x1="90" y1="170" x2="640" y2="170" stroke="#888780" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="403.5" y1="40" x2="403.5" y2="300" stroke="#888780" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text class="ts" x="395" y="62" text-anchor="end">LCP przekracza próg przy ok. 285 VU,</text>
+<text class="ts" x="395" y="78" text-anchor="end">API p95 wynosi wtedy ok. 270 ms</text>
+<polyline fill="none" stroke="#1D9E75" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#dt)" marker-mid="url(#dt)" marker-end="url(#dt)" points="90,290.6 145,290.4 200,290.1 255,289.6 310,288.8 365,287.5 420,285.4 475,281.3 530,273 585,257.4 640,227.2"/>
+<polyline fill="none" stroke="#7F77DD" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-start="url(#dp)" marker-mid="url(#dp)" marker-end="url(#dp)" points="90,232.4 145,231.4 200,227.2 255,219.4 310,206.4 365,188.2 420,162.2 475,128.4 530,86.8 585,50.4 640,40"/>
+<rect x="40" y="362" width="10" height="10" rx="2" fill="#1D9E75"/>
+<text class="ts" x="56" y="368" dominant-baseline="central">API p95 (k6 protokołowy)</text>
+<rect x="226" y="362" width="10" height="10" rx="2" fill="#7F77DD"/>
+<text class="ts" x="242" y="368" dominant-baseline="central">LCP (k6/browser)</text>
+<line x1="364" y1="367" x2="378" y2="367" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="ts" x="384" y="368" dominant-baseline="central">próg dobrego LCP: 2500 ms</text>
+<text class="ts" x="40" y="396" dominant-baseline="central">Dane symulowane, poglądowe. Nie pochodzą z pomiaru.</text>
+</svg>
